@@ -1,0 +1,490 @@
+@import "tailwindcss";
+
+/* Enable class-based dark mode for Tailwind v4 */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Custom CSS Variables for theming */
+@theme {
+  /* Primary colors - forest green (configurable per organization) */
+  --color-primary-50: oklch(0.98 0.01 160);
+  --color-primary-100: oklch(0.95 0.02 160);
+  --color-primary-200: oklch(0.88 0.04 160);
+  --color-primary-300: oklch(0.78 0.06 160);
+  --color-primary-400: oklch(0.65 0.10 160);
+  --color-primary-500: oklch(0.50 0.12 160);
+  --color-primary-600: oklch(0.42 0.10 160);
+  --color-primary-700: oklch(0.35 0.08 160);
+  --color-primary-800: oklch(0.28 0.06 160);
+  --color-primary-900: oklch(0.22 0.04 160);
+  --color-primary-950: oklch(0.14 0.03 160);
+
+  /* Accent colors - gold */
+  --color-accent-50: oklch(0.98 0.02 85);
+  --color-accent-100: oklch(0.95 0.04 85);
+  --color-accent-200: oklch(0.90 0.08 85);
+  --color-accent-300: oklch(0.85 0.12 85);
+  --color-accent-400: oklch(0.78 0.14 85);
+  --color-accent-500: oklch(0.72 0.14 85);
+  --color-accent-600: oklch(0.62 0.12 85);
+  --color-accent-700: oklch(0.52 0.10 85);
+  --color-accent-800: oklch(0.42 0.08 85);
+  --color-accent-900: oklch(0.35 0.06 85);
+
+  /* Status colors */
+  --color-success: oklch(0.65 0.18 145);
+  --color-warning: oklch(0.75 0.18 75);
+  --color-error: oklch(0.60 0.22 25);
+  --color-info: oklch(0.65 0.15 240);
+
+  /* Semantic colors for booking statuses */
+  --color-status-pending: var(--color-warning);
+  --color-status-confirmed: var(--color-success);
+  --color-status-active: oklch(0.60 0.20 200);
+  --color-status-completed: oklch(0.55 0.05 260);
+  --color-status-cancelled: var(--color-error);
+  --color-status-no-show: oklch(0.50 0.15 30);
+
+  /* Font families */
+  --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --font-serif: 'Cormorant Garamond', ui-serif, Georgia, serif;
+  --font-mono: ui-monospace, 'Cascadia Code', 'Source Code Pro', monospace;
+
+  /* Spacing scale */
+  --spacing-xs: 0.25rem;
+  --spacing-sm: 0.5rem;
+  --spacing-md: 1rem;
+  --spacing-lg: 1.5rem;
+  --spacing-xl: 2rem;
+  --spacing-2xl: 3rem;
+
+  /* Max-width scale (for container sizes) */
+  --width-xs: 20rem;
+  --width-sm: 24rem;
+  --width-md: 28rem;
+  --width-lg: 32rem;
+  --width-xl: 36rem;
+  --width-2xl: 42rem;
+  --width-3xl: 48rem;
+  --width-4xl: 56rem;
+  --width-5xl: 64rem;
+  --width-6xl: 72rem;
+  --width-7xl: 80rem;
+
+  /* Border radius */
+  --radius-sm: 0.25rem;
+  --radius-md: 0.375rem;
+  --radius-lg: 0.5rem;
+  --radius-xl: 0.75rem;
+  --radius-2xl: 1rem;
+  --radius-full: 9999px;
+
+  /* Shadows */
+  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+  --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+
+  /* Transitions */
+  --transition-fast: 150ms;
+  --transition-normal: 200ms;
+  --transition-slow: 300ms;
+}
+
+/* Light mode base styles */
+:root {
+  --background: oklch(0.99 0 0);
+  --foreground: oklch(0.15 0.02 260);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.15 0.02 260);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.15 0.02 260);
+  --primary: var(--color-primary-700);
+  --primary-foreground: oklch(0.98 0 0);
+  --secondary: oklch(0.96 0.01 260);
+  --secondary-foreground: oklch(0.15 0.02 260);
+  --muted: oklch(0.96 0.01 260);
+  /* WCAG AA: muted-foreground needs 4.5:1 contrast against white - oklch(0.40) provides ~7:1 */
+  --muted-foreground: oklch(0.40 0.02 260);
+  --accent: var(--color-accent-500);
+  --accent-foreground: oklch(0.15 0.02 85);
+  --destructive: var(--color-error);
+  --destructive-foreground: oklch(0.98 0 0);
+  --border: oklch(0.90 0.01 260);
+  --input: oklch(0.90 0.01 260);
+  --ring: var(--color-primary-500);
+  /* Placeholder text color - WCAG AA compliant */
+  --placeholder: oklch(0.55 0.01 260);
+  /* Disabled state - WCAG AA requires 3:1 for UI components */
+  --disabled: oklch(0.60 0.01 260);
+  --disabled-foreground: oklch(0.50 0.01 260);
+}
+
+/* Dark mode styles */
+.dark {
+  --background: oklch(0.12 0.02 260);
+  --foreground: oklch(0.95 0.01 260);
+  --card: oklch(0.16 0.02 260);
+  --card-foreground: oklch(0.95 0.01 260);
+  --popover: oklch(0.16 0.02 260);
+  --popover-foreground: oklch(0.95 0.01 260);
+  --primary: var(--color-primary-400);
+  --primary-foreground: oklch(0.12 0.02 160);
+  --secondary: oklch(0.22 0.02 260);
+  --secondary-foreground: oklch(0.95 0.01 260);
+  --muted: oklch(0.22 0.02 260);
+  /* WCAG AA: muted-foreground needs 4.5:1 contrast against dark background - oklch(0.70) provides ~5.5:1 */
+  --muted-foreground: oklch(0.70 0.01 260);
+  --accent: var(--color-accent-400);
+  --accent-foreground: oklch(0.15 0.02 85);
+  --destructive: oklch(0.50 0.18 25);
+  --destructive-foreground: oklch(0.95 0 0);
+  --border: oklch(0.28 0.02 260);
+  --input: oklch(0.28 0.02 260);
+  --ring: var(--color-primary-400);
+  /* Placeholder text color - WCAG AA compliant for dark mode */
+  --placeholder: oklch(0.55 0.01 260);
+  /* Disabled state - WCAG AA requires 3:1 for UI components */
+  --disabled: oklch(0.30 0.01 260);
+  --disabled-foreground: oklch(0.50 0.01 260);
+}
+
+/* Base element styles */
+* {
+  border-color: var(--border);
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-feature-settings: "rlig" 1, "calt" 1;
+  font-family: var(--font-sans);
+}
+
+h1, h2, h3 {
+  font-family: var(--font-serif);
+  font-weight: 600;
+}
+
+/* WCAG AA Accessibility Enhancements */
+
+/* Placeholder text - ensure minimum 4.5:1 contrast */
+::placeholder {
+  color: var(--placeholder, oklch(0.55 0.01 260));
+  opacity: 1; /* Firefox sets opacity < 1 by default */
+}
+
+/* Disabled states - WCAG AA requires 3:1 contrast for UI components */
+button:disabled,
+input:disabled,
+select:disabled,
+textarea:disabled,
+[disabled] {
+  cursor: not-allowed;
+  opacity: 1; /* Override browser defaults that reduce opacity too much */
+}
+
+input:disabled,
+select:disabled,
+textarea:disabled {
+  background-color: var(--disabled, oklch(0.60 0.01 260));
+  color: var(--disabled-foreground, oklch(0.50 0.01 260));
+}
+
+.dark input:disabled,
+.dark select:disabled,
+.dark textarea:disabled {
+  background-color: var(--disabled);
+  color: var(--disabled-foreground);
+}
+
+/* Focus states - visible focus indicator for keyboard navigation */
+:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
+/* Links - ensure distinguishability */
+a {
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+/* Skip link for keyboard users */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: auto;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.skip-link:focus {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: auto;
+  height: auto;
+  padding: 1rem;
+  background: var(--background);
+  color: var(--foreground);
+  z-index: 9999;
+  outline: 2px solid var(--ring);
+}
+
+/* High contrast focus for buttons */
+button:focus-visible,
+[role="button"]:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 4px var(--background);
+}
+
+/* Ensure text selection is visible */
+::selection {
+  background-color: var(--primary);
+  color: var(--primary-foreground);
+}
+
+/* Form validation states with accessible colors */
+.input-error {
+  border-color: var(--destructive) !important;
+}
+
+.error-message {
+  color: var(--destructive);
+  font-size: 0.875rem;
+}
+
+.dark .error-message {
+  color: oklch(0.70 0.20 25); /* Lighter red for dark mode, maintains 4.5:1 contrast */
+}
+
+/* Utility classes for status colors */
+.status-pending {
+  background-color: rgb(254 243 199);
+  color: rgb(146 64 14);
+}
+.dark .status-pending {
+  background-color: rgb(146 64 14 / 0.3);
+  color: rgb(252 211 77);
+}
+
+.status-confirmed {
+  background-color: rgb(220 252 231);
+  color: rgb(22 101 52);
+}
+.dark .status-confirmed {
+  background-color: rgb(22 101 52 / 0.3);
+  color: rgb(134 239 172);
+}
+
+.status-active {
+  background-color: rgb(219 234 254);
+  color: rgb(30 64 175);
+}
+.dark .status-active {
+  background-color: rgb(30 64 175 / 0.3);
+  color: rgb(147 197 253);
+}
+
+.status-completed {
+  background-color: rgb(243 244 246);
+  color: rgb(55 65 81);
+}
+.dark .status-completed {
+  background-color: rgb(55 65 81 / 0.3);
+  color: rgb(209 213 219);
+}
+
+.status-cancelled {
+  background-color: rgb(254 226 226);
+  color: rgb(153 27 27);
+}
+.dark .status-cancelled {
+  background-color: rgb(153 27 27 / 0.3);
+  color: rgb(252 165 165);
+}
+
+.status-no-show {
+  background-color: rgb(255 237 213);
+  color: rgb(154 52 18);
+}
+.dark .status-no-show {
+  background-color: rgb(154 52 18 / 0.3);
+  color: rgb(253 186 116);
+}
+
+/* Price update animation */
+@keyframes pulse-once {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.animate-pulse-once {
+  animation: pulse-once 0.3s ease-out;
+}
+
+/* PWA animations */
+@keyframes slide-up {
+  from {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes slide-down {
+  from {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.animate-slide-up {
+  animation: slide-up 0.3s ease-out forwards;
+}
+
+.animate-slide-down {
+  animation: slide-down 0.3s ease-out forwards;
+}
+
+/* Print styles */
+@media print {
+  /* Hide non-essential elements */
+  .no-print,
+  nav,
+  aside,
+  header,
+  footer:not(.print-footer),
+  .sidebar,
+  button:not(.print-button),
+  [role="navigation"],
+  [role="banner"] {
+    display: none !important;
+  }
+
+  body {
+    background: white !important;
+    color: black !important;
+    font-size: 12pt;
+    line-height: 1.5;
+  }
+
+  /* Ensure content fills page */
+  main,
+  .print-content {
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  /* Show print-only elements */
+  .print-only {
+    display: block !important;
+  }
+
+  /* Confirmation number styling */
+  .confirmation-number {
+    font-size: 18pt !important;
+    font-weight: bold !important;
+    font-family: var(--font-mono) !important;
+  }
+
+  /* Organization logo */
+  .org-logo {
+    max-width: 150px;
+    height: auto;
+  }
+
+  /* Page breaks */
+  .page-break-before {
+    page-break-before: always;
+  }
+  .page-break-after {
+    page-break-after: always;
+  }
+  .no-page-break {
+    page-break-inside: avoid;
+  }
+
+  /* Tables */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+  th, td {
+    border: 1px solid #ddd;
+    padding: 8px;
+    text-align: left;
+  }
+  th {
+    background-color: #f5f5f5 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  /* Links - show URL */
+  a[href]:after {
+    content: " (" attr(href) ")";
+    font-size: 10pt;
+    color: #666;
+  }
+  a[href^="#"]:after,
+  a[href^="javascript:"]:after {
+    content: "";
+  }
+
+  /* Status badges for print */
+  .status-confirmed,
+  .status-pending,
+  .status-cancelled {
+    border: 1px solid currentColor !important;
+    background: transparent !important;
+  }
+}
+
+/* Hide scrollbar utility - for thumbnail strips and horizontal scroll areas */
+.scrollbar-hide {
+  -ms-overflow-style: none; /* IE and Edge */
+  scrollbar-width: none; /* Firefox */
+}
+.scrollbar-hide::-webkit-scrollbar {
+  display: none; /* Chrome, Safari and Opera */
+}
+
+/* Photo lightbox entrance animation */
+@keyframes lightbox-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.animate-in {
+  animation-fill-mode: both;
+}
+
+.fade-in {
+  animation-name: lightbox-fade-in;
+}

@@ -1,0 +1,890 @@
+[
+  {
+    "category": "functional",
+    "description": "Admin user invitation and role management system",
+    "steps": [
+      "Step 1: Login as org owner",
+      "Step 2: Navigate to Settings > Users",
+      "Step 3: Click 'Invite User' button",
+      "Step 4: Enter email address for new user",
+      "Step 5: Select role (admin or member)",
+      "Step 6: Click 'Send Invitation'",
+      "Step 7: Verify invitation email is sent",
+      "Step 8: Open invitation link in new browser",
+      "Step 9: Complete signup with password",
+      "Step 10: Verify new user appears in user list with correct role",
+      "Step 11: Click to deactivate a user",
+      "Step 12: Verify deactivated user cannot login"
+    ],
+    "passes": true
+  },
+  {
+    "category": "functional",
+    "description": "Password change and profile settings for logged-in users",
+    "steps": [
+      "Step 1: Login as any user",
+      "Step 2: Click user menu in top nav",
+      "Step 3: Select 'Profile Settings'",
+      "Step 4: Verify profile page shows name and email",
+      "Step 5: Click 'Change Password'",
+      "Step 6: Enter current password",
+      "Step 7: Enter new password with strength validation",
+      "Step 8: Confirm new password",
+      "Step 9: Submit password change",
+      "Step 10: Verify success message",
+      "Step 11: Logout and login with new password",
+      "Step 12: Verify login succeeds with new credentials"
+    ],
+    "passes": true
+  },
+  {
+    "category": "functional",
+    "description": "Waitlist and standby queue for fully booked periods",
+    "steps": [
+      "Step 1: Create bookings to fill all resources for a date range",
+      "Step 2: Navigate to public booking wizard",
+      "Step 3: Select the fully booked dates",
+      "Step 4: Verify 'No Availability' message appears",
+      "Step 5: Verify 'Join Waitlist' option is displayed",
+      "Step 6: Click 'Join Waitlist'",
+      "Step 7: Enter guest contact information",
+      "Step 8: Submit waitlist request",
+      "Step 9: Verify confirmation of waitlist position",
+      "Step 10: Login as admin and navigate to waitlist view",
+      "Step 11: Cancel an existing booking for those dates",
+      "Step 12: Verify waitlisted guest receives notification email",
+      "Step 13: Admin can manually promote guest from waitlist to booking"
+    ],
+    "passes": true
+  },
+  {
+    "category": "functional",
+    "description": "Partial payment and payment plan support with balance tracking",
+    "steps": [
+      "Step 1: Navigate to Settings > Payments",
+      "Step 2: Configure deposit as 50% of total",
+      "Step 3: Set balance due 7 days before check-in",
+      "Step 4: Save payment settings",
+      "Step 5: Complete a new booking as guest",
+      "Step 6: Verify payment step shows deposit amount only",
+      "Step 7: Complete deposit payment",
+      "Step 8: Verify confirmation shows balance due date",
+      "Step 9: Login as admin and view booking",
+      "Step 10: Verify payment status shows 'Deposit Paid'",
+      "Step 11: Verify balance due amount displayed",
+      "Step 12: Trigger balance reminder (7 days before)",
+      "Step 13: Verify reminder email sent to guest",
+      "Step 14: Record manual payment for balance",
+      "Step 15: Verify booking shows 'Paid in Full'"
+    ],
+    "passes": true
+  },
+  {
+    "category": "functional",
+    "description": "Promo codes and discount system for marketing campaigns",
+    "steps": [
+      "Step 1: Login as admin",
+      "Step 2: Navigate to Settings > Promo Codes",
+      "Step 3: Click 'Create Promo Code'",
+      "Step 4: Enter code name (e.g., SUMMER20)",
+      "Step 5: Select discount type (percentage)",
+      "Step 6: Enter discount value (20%)",
+      "Step 7: Set usage limit (100 total uses)",
+      "Step 8: Set valid date range",
+      "Step 9: Save promo code",
+      "Step 10: Navigate to public booking wizard as guest",
+      "Step 11: Complete steps to payment",
+      "Step 12: Enter promo code in discount field",
+      "Step 13: Verify discount applied to total",
+      "Step 14: Complete booking",
+      "Step 15: Verify usage count incremented in admin",
+      "Step 16: Test code after usage limit reached shows error"
+    ],
+    "passes": false
+  },
+  {
+    "category": "functional",
+    "description": "Guest account creation and booking history for returning guests",
+    "steps": [
+      "Step 1: Navigate to public booking wizard",
+      "Step 2: Complete booking to guest details step",
+      "Step 3: Verify 'Create Account' checkbox option",
+      "Step 4: Check 'Create Account' and enter password",
+      "Step 5: Complete booking",
+      "Step 6: Navigate to guest login page",
+      "Step 7: Login with email and password",
+      "Step 8: Verify guest dashboard shows booking history",
+      "Step 9: Verify upcoming booking is displayed",
+      "Step 10: Start a new booking",
+      "Step 11: Verify guest details are pre-filled",
+      "Step 12: Complete second booking",
+      "Step 13: Verify both bookings appear in history"
+    ],
+    "passes": false
+  },
+  {
+    "category": "functional",
+    "description": "SMS notifications for booking events via Twilio integration",
+    "steps": [
+      "Step 1: Navigate to Settings > Notifications",
+      "Step 2: Configure Twilio credentials",
+      "Step 3: Enable SMS notifications",
+      "Step 4: Edit SMS confirmation template",
+      "Step 5: Save settings",
+      "Step 6: Complete a booking with phone number",
+      "Step 7: Verify confirmation SMS received",
+      "Step 8: Configure reminder SMS for 1 day before",
+      "Step 9: Trigger reminder job",
+      "Step 10: Verify reminder SMS received",
+      "Step 11: Navigate to guest portal",
+      "Step 12: Toggle SMS opt-out",
+      "Step 13: Verify no further SMS sent for that booking"
+    ],
+    "passes": false
+  },
+  {
+    "category": "functional",
+    "description": "Calendar timeline/Gantt view for resource utilization",
+    "steps": [
+      "Step 1: Navigate to Calendar page",
+      "Step 2: Click view switcher",
+      "Step 3: Select 'Timeline' view",
+      "Step 4: Verify horizontal timeline displays",
+      "Step 5: Verify resources shown as rows",
+      "Step 6: Verify time flows left to right",
+      "Step 7: Verify bookings appear as horizontal bars",
+      "Step 8: Change zoom level to 'Week'",
+      "Step 9: Verify timeline adjusts scale",
+      "Step 10: Drag a booking to different time",
+      "Step 11: Verify booking moves and saves",
+      "Step 12: Verify resource utilization indicators visible"
+    ],
+    "passes": true
+  },
+  {
+    "category": "functional",
+    "description": "Housekeeping and turnover task management between bookings",
+    "steps": [
+      "Step 1: Configure turnover checklist in Settings > Operations",
+      "Step 2: Add checklist items (clean bathroom, change linens, etc.)",
+      "Step 3: Create a booking that ends today",
+      "Step 4: Complete checkout for booking",
+      "Step 5: Verify turnover task auto-created",
+      "Step 6: Navigate to Housekeeping dashboard",
+      "Step 7: Verify task appears in pending list",
+      "Step 8: Click task to open detail",
+      "Step 9: Check off completed items",
+      "Step 10: Upload completion photo",
+      "Step 11: Mark task as complete",
+      "Step 12: Verify resource shows ready status",
+      "Step 13: Verify dashboard widget shows pending turnovers count"
+    ],
+    "passes": false
+  },
+  {
+    "category": "functional",
+    "description": "Invoice generation and management for bookings",
+    "steps": [
+      "Step 1: Navigate to Settings > Invoicing",
+      "Step 2: Configure invoice template with logo",
+      "Step 3: Set invoice number format",
+      "Step 4: Save settings",
+      "Step 5: Create a confirmed booking",
+      "Step 6: Navigate to booking detail",
+      "Step 7: Click 'Generate Invoice'",
+      "Step 8: Verify invoice preview displays",
+      "Step 9: Click 'Download PDF'",
+      "Step 10: Verify PDF downloads with correct data",
+      "Step 11: Click 'Send Invoice'",
+      "Step 12: Verify email sent with invoice attachment",
+      "Step 13: View invoice history on booking",
+      "Step 14: Verify invoice status tracking"
+    ],
+    "passes": false
+  },
+  {
+    "category": "functional",
+    "description": "Booking source tracking for marketing analysis",
+    "steps": [
+      "Step 1: Navigate to Settings > Booking",
+      "Step 2: Configure booking source options",
+      "Step 3: Add custom sources (Website, Google, Referral, etc.)",
+      "Step 4: Save settings",
+      "Step 5: Navigate to public booking with UTM parameters",
+      "Step 6: Complete booking",
+      "Step 7: Verify source captured from UTM",
+      "Step 8: Create admin booking manually",
+      "Step 9: Select source from dropdown",
+      "Step 10: Navigate to Reports > Booking Sources",
+      "Step 11: Verify source breakdown chart",
+      "Step 12: Verify revenue by source data"
+    ],
+    "passes": false
+  },
+  {
+    "category": "functional",
+    "description": "Year-over-year comparison reports for business analytics",
+    "steps": [
+      "Step 1: Ensure test data exists for current and previous year",
+      "Step 2: Navigate to Reports > Occupancy",
+      "Step 3: Enable 'Compare to Previous Year' toggle",
+      "Step 4: Select date range for current year",
+      "Step 5: Verify chart shows both years overlaid",
+      "Step 6: Verify percentage change indicators",
+      "Step 7: Navigate to Reports > Revenue",
+      "Step 8: Enable year comparison",
+      "Step 9: Verify revenue comparison data",
+      "Step 10: Export comparison report",
+      "Step 11: Verify export includes both periods"
+    ],
+    "passes": false
+  },
+  {
+    "category": "functional",
+    "description": "Two-factor authentication (2FA) for admin accounts",
+    "steps": [
+      "Step 1: Login as admin user",
+      "Step 2: Navigate to Profile > Security",
+      "Step 3: Click 'Enable Two-Factor Authentication'",
+      "Step 4: Verify QR code displayed for authenticator app",
+      "Step 5: Scan QR code with authenticator app",
+      "Step 6: Enter verification code from app",
+      "Step 7: Verify backup codes displayed",
+      "Step 8: Save backup codes securely",
+      "Step 9: Confirm 2FA enabled",
+      "Step 10: Logout",
+      "Step 11: Login with email and password",
+      "Step 12: Verify 2FA code prompt appears",
+      "Step 13: Enter code from authenticator",
+      "Step 14: Verify successful login"
+    ],
+    "passes": false
+  },
+  {
+    "category": "functional",
+    "description": "Group bookings with multiple resources in single reservation",
+    "steps": [
+      "Step 1: Navigate to public booking wizard",
+      "Step 2: Select dates and large guest count",
+      "Step 3: Verify 'Book Multiple Resources' option appears",
+      "Step 4: Enable multiple resource selection",
+      "Step 5: Select 3 adjacent resources",
+      "Step 6: Verify combined pricing displayed",
+      "Step 7: Verify group discount applied if configured",
+      "Step 8: Complete booking",
+      "Step 9: Verify single confirmation number for group",
+      "Step 10: Navigate to admin calendar",
+      "Step 11: Verify all 3 resources show linked booking",
+      "Step 12: Click group indicator to see all resources",
+      "Step 13: Cancel group booking",
+      "Step 14: Verify all resources freed"
+    ],
+    "passes": false
+  },
+  {
+    "category": "functional",
+    "description": "Digital check-in with pre-arrival form completion",
+    "steps": [
+      "Step 1: Configure pre-arrival form in Settings",
+      "Step 2: Add required fields (vehicle info, arrival time, etc.)",
+      "Step 3: Create a booking for tomorrow",
+      "Step 4: Trigger pre-arrival email (24 hours before)",
+      "Step 5: Verify guest receives check-in email",
+      "Step 6: Click check-in link in email",
+      "Step 7: Verify pre-arrival form loads",
+      "Step 8: Fill in required information",
+      "Step 9: Accept terms and conditions",
+      "Step 10: Submit check-in form",
+      "Step 11: Login as admin",
+      "Step 12: Verify booking shows 'Checked In Online' status",
+      "Step 13: View submitted pre-arrival data"
+    ],
+    "passes": false
+  },
+  {
+    "category": "functional",
+    "description": "Guest reviews and feedback collection after checkout",
+    "steps": [
+      "Step 1: Configure review settings in admin",
+      "Step 2: Set review request delay (1 day after checkout)",
+      "Step 3: Complete a booking through checkout",
+      "Step 4: Trigger review request job",
+      "Step 5: Verify review request email sent",
+      "Step 6: Click review link in email",
+      "Step 7: Verify review form loads",
+      "Step 8: Select star rating (1-5)",
+      "Step 9: Rate category items (cleanliness, value, etc.)",
+      "Step 10: Enter written review",
+      "Step 11: Submit review",
+      "Step 12: Login as admin",
+      "Step 13: Navigate to Reviews section",
+      "Step 14: Approve review for display",
+      "Step 15: Verify average rating updates"
+    ],
+    "passes": false
+  },
+  {
+    "category": "functional",
+    "description": "Resource photo gallery with multiple images and ordering",
+    "steps": [
+      "Step 1: Navigate to Resources page",
+      "Step 2: Click to edit a resource",
+      "Step 3: Click 'Manage Photos'",
+      "Step 4: Upload multiple photos",
+      "Step 5: Verify photos appear in gallery",
+      "Step 6: Drag photos to reorder",
+      "Step 7: Set first photo as primary/featured",
+      "Step 8: Add caption to a photo",
+      "Step 9: Save changes",
+      "Step 10: Navigate to public booking wizard",
+      "Step 11: Select resource type and view resources",
+      "Step 12: Click resource to view gallery",
+      "Step 13: Verify lightbox opens with all photos",
+      "Step 14: Navigate through gallery"
+    ],
+    "passes": false
+  },
+  {
+    "category": "functional",
+    "description": "Resource amenities management and filtering",
+    "steps": [
+      "Step 1: Navigate to Settings > Amenities",
+      "Step 2: Add amenities (WiFi, Electric, Water, etc.)",
+      "Step 3: Assign icons to amenities",
+      "Step 4: Save amenities",
+      "Step 5: Navigate to edit a resource",
+      "Step 6: Select applicable amenities",
+      "Step 7: Save resource",
+      "Step 8: Navigate to public booking wizard",
+      "Step 9: Proceed to resource selection step",
+      "Step 10: Verify amenity filter appears",
+      "Step 11: Filter by 'WiFi' amenity",
+      "Step 12: Verify only matching resources shown",
+      "Step 13: Verify amenity icons display on resource cards"
+    ],
+    "passes": false
+  },
+  {
+    "category": "functional",
+    "description": "Map view for resource layout and spatial visualization",
+    "steps": [
+      "Step 1: Navigate to Settings > Property Map",
+      "Step 2: Upload property map image",
+      "Step 3: Click to place resource markers",
+      "Step 4: Position each resource on map",
+      "Step 5: Save map configuration",
+      "Step 6: Navigate to Calendar page",
+      "Step 7: Click 'Map View' toggle",
+      "Step 8: Verify map displays with resource markers",
+      "Step 9: Verify markers color-coded by availability",
+      "Step 10: Click a resource marker",
+      "Step 11: Verify resource details popup",
+      "Step 12: Zoom and pan map",
+      "Step 13: Verify mobile touch interaction works"
+    ],
+    "passes": false
+  },
+  {
+    "category": "functional",
+    "description": "Multi-language support (i18n) for public booking pages",
+    "steps": [
+      "Step 1: Navigate to Settings > Languages",
+      "Step 2: Enable additional languages (Spanish, French)",
+      "Step 3: Edit translations for key strings",
+      "Step 4: Set default language",
+      "Step 5: Save language settings",
+      "Step 6: Navigate to public booking page",
+      "Step 7: Verify language selector appears",
+      "Step 8: Select Spanish",
+      "Step 9: Verify UI text changes to Spanish",
+      "Step 10: Complete booking in Spanish",
+      "Step 11: Verify confirmation email in Spanish",
+      "Step 12: Verify browser language auto-detection works"
+    ],
+    "passes": false
+  },
+  {
+    "category": "functional",
+    "description": "iCal feed generation for external calendar sync",
+    "steps": [
+      "Step 1: Navigate to Settings > Integrations",
+      "Step 2: Enable iCal feeds",
+      "Step 3: Navigate to a resource detail",
+      "Step 4: Click 'Get iCal Feed URL'",
+      "Step 5: Copy the generated URL",
+      "Step 6: Add feed URL to Google Calendar",
+      "Step 7: Verify bookings appear in Google Calendar",
+      "Step 8: Create a new booking for that resource",
+      "Step 9: Refresh Google Calendar",
+      "Step 10: Verify new booking appears",
+      "Step 11: Navigate to Settings > Import Calendar",
+      "Step 12: Add external iCal URL",
+      "Step 13: Verify external events block availability"
+    ],
+    "passes": false
+  },
+  {
+    "category": "functional",
+    "description": "Inventory tracking for limited quantity extras",
+    "steps": [
+      "Step 1: Navigate to Extras management",
+      "Step 2: Edit an extra (e.g., Kayak Rental)",
+      "Step 3: Enable inventory tracking",
+      "Step 4: Set total quantity to 5",
+      "Step 5: Save extra",
+      "Step 6: Create booking with 3 kayaks",
+      "Step 7: Create another booking for overlapping dates",
+      "Step 8: Verify only 2 kayaks available",
+      "Step 9: Try to book 3 kayaks",
+      "Step 10: Verify quantity limit error",
+      "Step 11: Navigate to Extras > Inventory report",
+      "Step 12: Verify availability by date displayed",
+      "Step 13: Manually adjust inventory count"
+    ],
+    "passes": false
+  },
+  {
+    "category": "functional",
+    "description": "Booking duplicate/copy functionality for quick rebooking",
+    "steps": [
+      "Step 1: Navigate to Bookings list",
+      "Step 2: Right-click on an existing booking",
+      "Step 3: Select 'Copy Booking' from context menu",
+      "Step 4: Verify new booking form opens",
+      "Step 5: Verify guest details are pre-filled",
+      "Step 6: Verify resource type is pre-selected",
+      "Step 7: Verify extras are copied",
+      "Step 8: Verify dates are cleared (require new selection)",
+      "Step 9: Select new dates",
+      "Step 10: Save the copied booking",
+      "Step 11: Verify new confirmation number generated",
+      "Step 12: Verify original booking unchanged"
+    ],
+    "passes": false
+  },
+  {
+    "category": "functional",
+    "description": "Revenue forecasting based on bookings and availability",
+    "steps": [
+      "Step 1: Create confirmed bookings for next 90 days",
+      "Step 2: Navigate to Reports > Forecasting",
+      "Step 3: Select 30-day forecast period",
+      "Step 4: Verify confirmed revenue displayed",
+      "Step 5: Verify pending revenue shown separately",
+      "Step 6: Verify potential revenue from available dates",
+      "Step 7: Switch to 60-day forecast",
+      "Step 8: Verify data updates",
+      "Step 9: View historical accuracy comparison",
+      "Step 10: Export forecast report"
+    ],
+    "passes": false
+  },
+  {
+    "category": "functional",
+    "description": "Cancellation analysis report for policy optimization",
+    "steps": [
+      "Step 1: Ensure test data includes cancelled bookings",
+      "Step 2: Navigate to Reports > Cancellations",
+      "Step 3: Select date range",
+      "Step 4: Verify cancellation rate percentage",
+      "Step 5: View cancellation by lead time chart",
+      "Step 6: View cancellation by booking source",
+      "Step 7: Verify revenue lost calculation",
+      "Step 8: View cancellation reason breakdown",
+      "Step 9: Compare to previous period",
+      "Step 10: Export cancellation report"
+    ],
+    "passes": false
+  },
+  {
+    "category": "functional",
+    "description": "Cash and offline payment recording for non-Stripe transactions",
+    "steps": [
+      "Step 1: Create a booking with 'Pay on Arrival' status",
+      "Step 2: Navigate to booking detail",
+      "Step 3: Click 'Record Payment'",
+      "Step 4: Select payment method 'Cash'",
+      "Step 5: Enter amount received",
+      "Step 6: Add payment reference/notes",
+      "Step 7: Set payment date",
+      "Step 8: Save payment record",
+      "Step 9: Verify payment appears in transaction list",
+      "Step 10: Verify booking balance updates",
+      "Step 11: Generate receipt for cash payment",
+      "Step 12: Navigate to Reports > Reconciliation",
+      "Step 13: Verify manual payments listed separately"
+    ],
+    "passes": false
+  },
+  {
+    "category": "functional",
+    "description": "GDPR compliance tools for data protection",
+    "steps": [
+      "Step 1: Navigate to Settings > Privacy",
+      "Step 2: Configure data retention period",
+      "Step 3: Enable cookie consent banner",
+      "Step 4: Navigate to public booking page",
+      "Step 5: Verify cookie consent banner appears",
+      "Step 6: Accept cookies",
+      "Step 7: Navigate to guest portal as guest",
+      "Step 8: Click 'Download My Data'",
+      "Step 9: Verify data export generates (JSON/CSV)",
+      "Step 10: Click 'Request Data Deletion'",
+      "Step 11: Login as admin",
+      "Step 12: Navigate to Privacy > Deletion Requests",
+      "Step 13: Process deletion request",
+      "Step 14: Verify guest data anonymized"
+    ],
+    "passes": false
+  },
+  {
+    "category": "functional",
+    "description": "Maintenance request ticketing system for resource issues",
+    "steps": [
+      "Step 1: Navigate to Calendar page",
+      "Step 2: Right-click on a resource",
+      "Step 3: Select 'Report Maintenance Issue'",
+      "Step 4: Enter issue description",
+      "Step 5: Select priority (Low, Medium, High, Urgent)",
+      "Step 6: Upload photo of issue",
+      "Step 7: Submit ticket",
+      "Step 8: Verify ticket created",
+      "Step 9: Navigate to Maintenance > Tickets",
+      "Step 10: View ticket detail",
+      "Step 11: Assign to staff member",
+      "Step 12: Update status to 'In Progress'",
+      "Step 13: Mark ticket resolved",
+      "Step 14: Verify urgent tickets auto-create blocks"
+    ],
+    "passes": false
+  },
+  {
+    "category": "functional",
+    "description": "Late checkout and early check-in pricing with approval workflow",
+    "steps": [
+      "Step 1: Navigate to Settings > Booking",
+      "Step 2: Configure early check-in fee ($25)",
+      "Step 3: Configure late checkout fee ($30)",
+      "Step 4: Save settings",
+      "Step 5: Create a booking",
+      "Step 6: Navigate to guest portal",
+      "Step 7: Click 'Request Early Check-in'",
+      "Step 8: Select requested time",
+      "Step 9: Submit request",
+      "Step 10: Login as admin",
+      "Step 11: View pending requests",
+      "Step 12: Approve early check-in request",
+      "Step 13: Verify fee added to booking",
+      "Step 14: Verify guest notified of approval"
+    ],
+    "passes": false
+  },
+  {
+    "category": "functional",
+    "description": "Booking file attachments and document management",
+    "steps": [
+      "Step 1: Navigate to a booking detail",
+      "Step 2: Click 'Attachments' tab",
+      "Step 3: Click 'Upload File'",
+      "Step 4: Select PDF document",
+      "Step 5: Verify file uploads",
+      "Step 6: Upload an image file",
+      "Step 7: Verify thumbnail preview",
+      "Step 8: Click to preview document",
+      "Step 9: Verify preview modal opens",
+      "Step 10: Download attachment",
+      "Step 11: Delete an attachment",
+      "Step 12: Navigate to guest portal",
+      "Step 13: Verify guest can upload attachments",
+      "Step 14: Verify file size limits enforced"
+    ],
+    "passes": false
+  },
+  {
+    "category": "functional",
+    "description": "Webhook triggers for external system integration",
+    "steps": [
+      "Step 1: Navigate to Settings > Integrations > Webhooks",
+      "Step 2: Click 'Add Webhook'",
+      "Step 3: Enter endpoint URL",
+      "Step 4: Select events to trigger (booking.created, booking.paid)",
+      "Step 5: Generate webhook secret",
+      "Step 6: Save webhook configuration",
+      "Step 7: Click 'Test Webhook'",
+      "Step 8: Verify test payload received",
+      "Step 9: Create a new booking",
+      "Step 10: Verify webhook fired with booking data",
+      "Step 11: View webhook delivery logs",
+      "Step 12: Verify retry on failure",
+      "Step 13: Verify signature validation works"
+    ],
+    "passes": false
+  },
+  {
+    "category": "functional",
+    "description": "Custom report builder with saved report definitions",
+    "steps": [
+      "Step 1: Navigate to Reports > Custom Reports",
+      "Step 2: Click 'New Report'",
+      "Step 3: Select data source (Bookings)",
+      "Step 4: Choose fields to include",
+      "Step 5: Add filters (status, date range)",
+      "Step 6: Select grouping (by resource type)",
+      "Step 7: Preview report",
+      "Step 8: Save report with name",
+      "Step 9: Run saved report",
+      "Step 10: Verify data displays correctly",
+      "Step 11: Schedule report for weekly email",
+      "Step 12: Export report to CSV",
+      "Step 13: Edit saved report definition"
+    ],
+    "passes": false
+  },
+  {
+    "category": "functional",
+    "description": "Customizable dashboard widget arrangement",
+    "steps": [
+      "Step 1: Navigate to admin dashboard",
+      "Step 2: Click 'Customize Dashboard'",
+      "Step 3: Drag 'Revenue' widget to different position",
+      "Step 4: Verify widget moves",
+      "Step 5: Hide 'Pending Actions' widget",
+      "Step 6: Verify widget disappears",
+      "Step 7: Resize 'Occupancy' widget to full width",
+      "Step 8: Verify widget expands",
+      "Step 9: Click 'Save Layout'",
+      "Step 10: Refresh page",
+      "Step 11: Verify layout persisted",
+      "Step 12: Click 'Reset to Default'",
+      "Step 13: Verify original layout restored"
+    ],
+    "passes": false
+  },
+  {
+    "category": "functional",
+    "description": "In-app messaging and communication thread per booking",
+    "steps": [
+      "Step 1: Navigate to booking detail",
+      "Step 2: Click 'Messages' tab",
+      "Step 3: Type message to guest",
+      "Step 4: Click 'Send'",
+      "Step 5: Verify message appears in thread",
+      "Step 6: Verify guest receives email notification",
+      "Step 7: Navigate to guest portal",
+      "Step 8: View message in booking",
+      "Step 9: Reply to message",
+      "Step 10: Login as admin",
+      "Step 11: Verify reply appears in thread",
+      "Step 12: Send org-wide announcement",
+      "Step 13: Verify announcement displays to all guests"
+    ],
+    "passes": false
+  },
+  {
+    "category": "functional",
+    "description": "Gift cards and credit system for bookings",
+    "steps": [
+      "Step 1: Navigate to Settings > Gift Cards",
+      "Step 2: Enable gift card feature",
+      "Step 3: Click 'Create Gift Card'",
+      "Step 4: Set value ($100)",
+      "Step 5: Generate unique code",
+      "Step 6: Save gift card",
+      "Step 7: Navigate to public booking as guest",
+      "Step 8: Complete booking to payment step",
+      "Step 9: Enter gift card code",
+      "Step 10: Verify balance applied to total",
+      "Step 11: Complete payment for remaining balance",
+      "Step 12: Check gift card shows remaining balance",
+      "Step 13: Verify partial redemption works"
+    ],
+    "passes": false
+  },
+  {
+    "category": "functional",
+    "description": "Seasonal resource pricing and capacity configuration",
+    "steps": [
+      "Step 1: Navigate to Settings > Seasons",
+      "Step 2: Define 'Peak Season' (June-August)",
+      "Step 3: Define 'Off Season' (November-March)",
+      "Step 4: Navigate to edit a resource",
+      "Step 5: Set peak season price multiplier (1.5x)",
+      "Step 6: Set off season capacity reduction",
+      "Step 7: Save resource",
+      "Step 8: Create booking for peak season",
+      "Step 9: Verify peak pricing applied",
+      "Step 10: Create booking for off season",
+      "Step 11: Verify standard pricing applies",
+      "Step 12: View calendar with season indicators"
+    ],
+    "passes": false
+  },
+  {
+    "category": "functional",
+    "description": "Adjacent resource preferences for group bookings",
+    "steps": [
+      "Step 1: Navigate to Settings > Property Map",
+      "Step 2: Define resource adjacency relationships",
+      "Step 3: Mark Site A adjacent to Site B and C",
+      "Step 4: Save adjacency configuration",
+      "Step 5: Navigate to booking wizard",
+      "Step 6: Enable 'Prefer Adjacent Sites' option",
+      "Step 7: Select multiple resources",
+      "Step 8: Verify adjacent resources highlighted",
+      "Step 9: Complete group booking",
+      "Step 10: Verify auto-assign prefers adjacent",
+      "Step 11: View map showing adjacency lines"
+    ],
+    "passes": false
+  },
+  {
+    "category": "functional",
+    "description": "Staff scheduling integration with booking workload",
+    "steps": [
+      "Step 1: Navigate to Settings > Staff",
+      "Step 2: Add staff members",
+      "Step 3: Navigate to Staff Schedule",
+      "Step 4: Assign staff to resource/date",
+      "Step 5: View staff calendar showing assignments",
+      "Step 6: Create booking for assigned date",
+      "Step 7: Verify staff receives notification",
+      "Step 8: Navigate to Reports > Staff Workload",
+      "Step 9: Verify assignments per staff member",
+      "Step 10: Export staff schedule"
+    ],
+    "passes": false
+  },
+  {
+    "category": "functional",
+    "description": "Recurring maintenance blocks with pattern scheduling",
+    "steps": [
+      "Step 1: Navigate to Blocks page",
+      "Step 2: Click 'New Block'",
+      "Step 3: Select block type 'Maintenance'",
+      "Step 4: Enable 'Recurring' option",
+      "Step 5: Set recurrence to 'Weekly on Monday'",
+      "Step 6: Set time window (8am-12pm)",
+      "Step 7: Set end date or occurrence count",
+      "Step 8: Save recurring block",
+      "Step 9: Navigate to calendar",
+      "Step 10: Verify blocks appear on all Mondays",
+      "Step 11: Edit single occurrence",
+      "Step 12: Verify option to edit all or single",
+      "Step 13: Delete series",
+      "Step 14: Verify all occurrences removed"
+    ],
+    "passes": false
+  },
+  {
+    "category": "functional",
+    "description": "QuickBooks accounting integration for transaction sync",
+    "steps": [
+      "Step 1: Navigate to Settings > Integrations",
+      "Step 2: Click 'Connect QuickBooks'",
+      "Step 3: Complete OAuth authorization",
+      "Step 4: Map payment types to QuickBooks accounts",
+      "Step 5: Enable automatic sync",
+      "Step 6: Save integration settings",
+      "Step 7: Create booking with payment",
+      "Step 8: Verify transaction synced to QuickBooks",
+      "Step 9: Process a refund",
+      "Step 10: Verify refund synced",
+      "Step 11: View sync status and logs",
+      "Step 12: Trigger manual sync",
+      "Step 13: Verify sync errors reported"
+    ],
+    "passes": false
+  },
+  {
+    "category": "style",
+    "description": "Waitlist UI displays queue position and status clearly",
+    "steps": [
+      "Step 1: Join waitlist for fully booked dates",
+      "Step 2: Verify confirmation shows queue position",
+      "Step 3: Verify email includes position number",
+      "Step 4: Navigate to guest portal",
+      "Step 5: Verify waitlist status prominently displayed",
+      "Step 6: Verify position updates when others cancel",
+      "Step 7: Login as admin",
+      "Step 8: Navigate to waitlist management",
+      "Step 9: Verify queue is sortable and filterable"
+    ],
+    "passes": true
+  },
+  {
+    "category": "style",
+    "description": "Promo code input has clear validation feedback",
+    "steps": [
+      "Step 1: Navigate to payment step in booking wizard",
+      "Step 2: Verify promo code field is visible",
+      "Step 3: Enter invalid code",
+      "Step 4: Verify error message styling (red)",
+      "Step 5: Enter valid code",
+      "Step 6: Verify success indicator (green checkmark)",
+      "Step 7: Verify discount amount displayed",
+      "Step 8: Verify total updates with animation"
+    ],
+    "passes": false
+  },
+  {
+    "category": "style",
+    "description": "Invoice PDF has professional styling and branding",
+    "steps": [
+      "Step 1: Generate an invoice for a booking",
+      "Step 2: Download PDF",
+      "Step 3: Verify organization logo appears",
+      "Step 4: Verify proper typography hierarchy",
+      "Step 5: Verify line items are clearly formatted",
+      "Step 6: Verify totals are prominent",
+      "Step 7: Verify payment terms displayed",
+      "Step 8: Verify footer includes contact info"
+    ],
+    "passes": false
+  },
+  {
+    "category": "style",
+    "description": "Map view has intuitive resource markers and interactions",
+    "steps": [
+      "Step 1: Navigate to map view",
+      "Step 2: Verify markers clearly visible",
+      "Step 3: Verify color coding legend present",
+      "Step 4: Hover over marker for preview",
+      "Step 5: Verify hover tooltip styled correctly",
+      "Step 6: Click marker for detail popup",
+      "Step 7: Verify popup has proper styling",
+      "Step 8: Verify zoom controls are accessible",
+      "Step 9: Test on mobile touch device"
+    ],
+    "passes": false
+  },
+  {
+    "category": "style",
+    "description": "Photo gallery displays with proper lightbox and navigation",
+    "steps": [
+      "Step 1: Navigate to resource with photos",
+      "Step 2: Verify thumbnail grid layout",
+      "Step 3: Click photo to open lightbox",
+      "Step 4: Verify lightbox has dark overlay",
+      "Step 5: Verify navigation arrows visible",
+      "Step 6: Navigate through photos",
+      "Step 7: Verify smooth transitions",
+      "Step 8: Press Escape to close",
+      "Step 9: Test swipe gestures on mobile"
+    ],
+    "passes": false
+  },
+  {
+    "category": "style",
+    "description": "Housekeeping task list has clear priority indicators",
+    "steps": [
+      "Step 1: Navigate to Housekeeping dashboard",
+      "Step 2: Verify tasks sorted by priority",
+      "Step 3: Verify urgent tasks have red indicator",
+      "Step 4: Verify overdue tasks highlighted",
+      "Step 5: Verify checklist progress visible",
+      "Step 6: Verify task cards have consistent styling",
+      "Step 7: Verify completion status clearly shown"
+    ],
+    "passes": false
+  }
+]
