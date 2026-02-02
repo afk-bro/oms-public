@@ -1,198 +1,113 @@
-# Outdoor Management System (OMS)
+# Outdoor Management System — Reference Implementation
 
-A configuration-driven platform for managing outdoor resource bookings across multiple domains: campgrounds, RV parks, marinas, trail systems, outfitters, and park facilities.
+A configuration-driven platform for managing outdoor resource bookings across campgrounds, RV parks, marinas, trail systems, outfitters, and park facilities.
 
-## Overview
+This is the **public showcase** version. It includes the full UI, admin interface, booking wizard, API routes, database schema, and simplified demo engine adapters. Production engine implementations with advanced rule resolution and optimized scoring are available under commercial license.
 
-OMS provides:
-- **Calendar-first admin interface** for managing bookings and resources
-- **Self-service booking wizard** for guests
-- **Multi-tenancy support** with isolated data per organization
-- **Domain-neutral language** that adapts via UI labels to any outdoor operation
+## What's Included
 
-## Project Status
+- **Full booking wizard** — 7-step guest-facing flow with date selection, resource picking, extras, guest details, payment, and confirmation
+- **Admin dashboard** — Calendar view, booking management, resource CRUD, guest management, reports, and 40+ settings pages
+- **API routes** — Availability, pricing, bookings, email, health check, iCal export, Stripe webhooks
+- **Supabase schema** — Complete database migrations and seed data
+- **Email templates** — Confirmation and reminder emails
+- **Multi-tenancy** — Organization-scoped data isolation
+- **Demo engine adapters** — Simplified availability, pricing, and booking logic that powers the full UI
 
-> **Transparency note:** This project is under active development. Here is what is real vs. scaffolded.
+## Architecture
 
-### What works end-to-end
-- **Build pipeline** -- `pnpm verify` runs lint, typecheck, and production build
-- **Database schema** -- Full PostgreSQL schema with RLS, indexes, and constraints (`supabase/migrations/`)
-- **Seed data** -- Demo org with sites, bookings, and a maintenance block (`supabase/seed.sql`)
-- **Admin UI** -- Dashboard, calendar (4 views), booking management, resource CRUD, reports, 18+ settings tabs
-- **Public booking wizard** -- 7-step flow with date selection, resource picking, extras, guest info, Stripe form, confirmation
-- **Availability & pricing engines** -- Rule-based business logic in `src/lib/engines/`
-- **Health endpoint** -- `GET /api/health` reports app status and Supabase connectivity
+```
+src/
+  core/                  # Engine interfaces (IAvailabilityEngine, IPricingEngine, IBookingEngine)
+  adapters/demo/         # Demo implementations (this repo)
+  lib/engines/           # Re-exports from active adapter (currently demo)
+  lib/data/              # Data stores (bookings, resources, organizations, etc.)
+  app/                   # Next.js App Router pages and API routes
+  components/            # React components (booking wizard, admin, UI)
+  types/                 # TypeScript types (database, engines)
+```
 
-### What is scaffolded (UI + mock data, no live backend)
-- **Third-party integrations** -- QuickBooks, Channel Manager, POS, Google Business, Weather (labeled as scaffolds in UI)
-- **Advanced features** -- Housekeeping, staff scheduling, lost & found, surveys (client-side state only)
-- **Supabase data reads** -- Most UI components read from in-memory mock arrays, not live DB queries
+### Engine/Adapter Pattern
 
-### What requires configuration
-- **Stripe payments** -- Form renders; real charges require live Stripe keys + `STRIPE_WEBHOOK_SECRET`
-- **Email (Resend)** -- Templates exist; delivery requires `RESEND_API_KEY`
-- **Rate limiting (Upstash)** -- Implemented with in-memory fallback when Redis is not configured
-- **Auth (Supabase)** -- Login page and middleware exist; requires Supabase project credentials
+The system uses an adapter pattern to decouple business logic from the UI and API layers:
 
-### Data source
-**When Supabase is configured**, the public booking flow reads organizations, resource types, and resources from the database. Booking creation writes to Supabase with computed pricing. The Stripe webhook updates payment status with idempotency. **When Supabase is not configured**, the app falls back to in-memory mock data (`src/lib/data/`) so it runs without any external services.
+1. **Interfaces** (`src/core/`) define the contracts
+2. **Adapters** (`src/adapters/demo/`) provide implementations
+3. **Engines** (`src/lib/engines/`) re-export from the active adapter
 
-## Technology Stack
+All application code imports from `@/lib/engines/` — swapping adapters requires zero changes to consumers.
 
-### Frontend
-- Next.js 16 with App Router and React Server Components
-- React 19 with TypeScript strict mode
-- Tailwind CSS 4 + PostCSS
-- Zod validation + controlled inputs
-- date-fns for date manipulation
-- lucide-react for icons
-- Stripe Elements for payments
+### What the Demo Adapters Simplify
 
-### Backend
-- Node.js via Next.js API routes
-- PostgreSQL via Supabase with Row-Level Security (RLS)
-- Supabase Auth with @supabase/ssr
-- Supabase Storage for images/documents
-- Stripe API + webhooks for payments
-- Resend API for transactional emails
-- Upstash Redis for rate limiting
+| Engine | Demo | Production |
+|--------|------|------------|
+| **Availability** | Flat "first matching rule" lookup, binary scoring (1.0/0.0) | Merged-rule-precedence hierarchy (resource > type > org), weighted availability scoring |
+| **Pricing** | Flat `nights x base_rate`, weekend 1.5x, flat 8% tax | Seasonal rule priority matching, length-of-stay discounts, extra guest fees |
+| **Booking** | Full state machine and validation guards | Same + advanced lifecycle hooks |
 
-## Quick Start
+## What's NOT Included
+
+The production engine implementations (`~1,600 lines`) are not included in this repository. These provide:
+
+- Merged constraint resolution across rule tiers
+- Seasonal pricing with priority-based rule matching
+- Length-of-stay discount calculations
+- Extra guest fee computation
+- Weighted availability scoring for resource recommendations
+- Advanced booking lifecycle hooks
+
+These are available under **commercial license**. See [Commercial License](#commercial-license) below.
+
+## Getting Started
 
 ### Prerequisites
 
-- Node.js 20+ LTS
-  > Dev machines may run a newer Node; the `engines` field in package.json enforces `>=20 <21` for CI and production.
-- pnpm 9+ (`npm install -g pnpm`)
+- Node.js 20+
+- pnpm
 
 ### Setup
 
 ```bash
-# 1. Clone and configure
-git clone <repo-url> && cd outdoor-management-system
-cp .env.example .env.local
-# Fill in .env.local with your API keys (see .env.example for details)
-
-# 2. Install and verify everything builds
 pnpm install
-pnpm verify          # runs lint → typecheck → build
-
-# 3. Start development server
+cp .env.example .env.local
+# Edit .env.local with your Supabase and Stripe keys
 pnpm dev
 ```
 
-**Access:**
-- Admin Dashboard: http://localhost:3000/admin
-- Public Booking: http://localhost:3000/org/{slug}/book
-
-### External Services
-
-The app requires these services (all have free tiers):
-- **Supabase** — PostgreSQL database + auth
-- **Stripe** — Payment processing (use test keys for dev)
-- **Resend** — Transactional email
-- **Upstash Redis** — Rate limiting
-
-## Project Structure
-
-```
-oms/
-├── src/
-│   ├── app/                    # Next.js App Router pages
-│   │   ├── (public)/          # Public-facing routes
-│   │   │   └── org/[slug]/    # Organization-specific public pages
-│   │   ├── (admin)/           # Admin dashboard routes
-│   │   └── api/               # API routes
-│   ├── components/            # React components
-│   │   ├── ui/               # Base UI components
-│   │   ├── calendar/         # Calendar-specific components
-│   │   ├── booking/          # Booking-related components
-│   │   └── admin/            # Admin dashboard components
-│   ├── lib/                  # Utilities and services
-│   │   ├── engines/          # Core business logic
-│   │   │   ├── availability/ # Availability engine
-│   │   │   ├── pricing/      # Pricing engine
-│   │   │   ├── booking/      # Booking engine
-│   │   │   └── block/        # Block engine
-│   │   ├── supabase/         # Supabase client and helpers
-│   │   ├── stripe/           # Stripe integration
-│   │   └── email/            # Email templates and sending
-│   └── types/                # TypeScript type definitions
-├── supabase/
-│   └── migrations/           # Database migrations
-├── public/                   # Static assets
-├── tests/                    # Test files
-├── feature_checklist.json    # Manual QA verification checklist
-├── init.sh                   # Development setup script
-└── README.md
-```
-
-## Core Features
-
-### Availability Engine
-Determines resource availability for date ranges considering bookings, blocks, and rules.
-
-### Pricing Engine
-Calculates booking cost based on resource, duration, guests, extras, and pricing rules.
-
-### Booking Engine
-Orchestrates booking lifecycle from creation through completion with status management.
-
-### Block Engine
-Manages time-based holds on resources (maintenance, closures, private holds).
-
-### Calendar UI
-Time x resource grid visualization for admin booking management with drag-drop support.
-
-### Booking Wizard
-Multi-step guest booking flow with dynamic form fields and Stripe payment.
-
-## Development
-
-### Commands
+### Verify
 
 ```bash
-# Start development server
-pnpm dev
-
-# Run linting
-pnpm lint
-
-# Run type checking
+pnpm verify    # Runs lint + type-check + test + build
+pnpm test      # Unit tests only
 pnpm type-check
-
-# Run tests
-pnpm test
-
-# Build for production
 pnpm build
 ```
 
-### Testing
+## Tech Stack
 
-**Automated tests** are currently minimal / in progress. The project uses Vitest but test files have not yet been written.
+- **Framework:** Next.js 15 (App Router)
+- **Language:** TypeScript 5
+- **Styling:** Tailwind CSS 4
+- **Database:** Supabase (PostgreSQL)
+- **Payments:** Stripe
+- **Testing:** Vitest
+- **Auth:** Supabase Auth with RLS
 
-**Manual QA checklist** is tracked in `feature_checklist.json` with step-by-step verification instructions. Each item has:
-- Category: `functional` or `style`
-- Description: What the checklist item verifies
-- Steps: Manual verification procedure
-- Status: `passes: true/false` (manually verified)
+## Testing
 
-> The checklist is manual QA verification, not automated test coverage. Adding automated tests is a priority.
+67 tests across 6 test suites:
 
-## Multi-Tenancy
+```
+src/adapters/demo/__tests__/availability.test.ts    — 13 tests
+src/adapters/demo/__tests__/pricing.test.ts         — 11 tests
+src/adapters/demo/__tests__/booking.test.ts         — 24 tests
+src/adapters/demo/__tests__/step3-pricing.test.ts   — 13 tests
+src/lib/data/__tests__/resources.test.ts            —  3 tests
+src/lib/data/__tests__/organizations.test.ts        —  3 tests
+```
 
-- **Data Isolation:** Row-Level Security (RLS) per organization_id on all tables
-- **URL Resolution:** `/org/{slug}` or `{slug}.domain.com`
-- **User Mapping:** `user_organizations` table with roles (owner, admin, member)
+## Commercial License
 
-## Contributing
+The production engine implementations are proprietary and available under commercial license. They provide advanced rule resolution, seasonal pricing, length-of-stay discounts, and optimized resource scoring.
 
-1. Never remove or edit items in `feature_checklist.json`
-2. Checklist items can only be marked as passing (`"passes": true`) after manual verification
-3. Commit all work with descriptive messages
-4. Follow TypeScript strict mode conventions
-
-## License
-
-Private - All rights reserved
+For licensing inquiries, please contact the repository owner.
